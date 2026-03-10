@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>import java.util.*;
+
+class Student {
+    int id;
+    String name;
+    int totalClasses;
+    int attendedClasses;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+        this.totalClasses = 0;
+        this.attendedClasses = 0;
+    }
+
+    void markAttendance(boolean present) {
+        totalClasses++;
+        if (present) {
+            attendedClasses++;
+        }
+    }
+
+    double getAttendancePercentage() {
+        if (totalClasses == 0) return 0;
+        return ((double) attendedClasses / totalClasses) * 100;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Total Classes: " + totalClasses);
+        System.out.println("Attended: " + attendedClasses);
+        System.out.println("Attendance %: " + getAttendancePercentage());
+        System.out.println("-------------------------");
+    }
+}
+
+public class StudentAttendanceSystem {
+
+    static ArrayList<Student> students = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    static void addStudent() {
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        students.add(new Student(id, name));
+        System.out.println("Student Added Successfully!");
+    }
+
+    static Student findStudent(int id) {
+        for (Student s : students) {
+            if (s.id == id) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    static void markAttendance() {
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+
+        Student s = findStudent(id);
+
+        if (s != null) {
+            System.out.print("Present? (true/false): ");
+            boolean present = sc.nextBoolean();
+            s.markAttendance(present);
+            System.out.println("Attendance Marked!");
+        } else {
+            System.out.println("Student Not Found!");
+        }
+    }
+
+    static void viewStudents() {
+        if (students.isEmpty()) {
+            System.out.println("No Students Available.");
+            return;
+        }
+
+        for (Student s : students) {
+            s.display();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n===== Student Attendance System =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. Mark Attendance");
+            System.out.println("3. View Students");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter Choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addStudent();
+                    break;
+
+                case 2:
+                    markAttendance();
+                    break;
+
+                case 3:
+                    viewStudents();
+                    break;
+
+                case 4:
+                    System.out.println("Exiting...");
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #722f37 0%, #8B1538 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #722f37 0%, #8B1538 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #8B1538;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B1538;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #722f37 0%, #8B1538 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 21, 56, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .search-section {
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .table-section {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #722f37 0%, #8B1538 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #218838;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #722f37 0%, #8B1538 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+            font-size: 1.2em;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .grade-A { background: #28a745; color: white; }
+        .grade-B { background: #17a2b8; color: white; }
+        .grade-C { background: #ffc107; color: #333; }
+        .grade-D { background: #fd7e14; color: white; }
+        .grade-F { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Student Record Management System</h1>
+            <p>Manage student information efficiently and effectively</p>
+        </div>
+
+        <div class="content">
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgGPA">0.0</h3>
+                    <p>Average GPA</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalCourses">0</h3>
+                    <p>Total Courses</p>
+                </div>
+            </div>
+
+            <!-- Add/Edit Student Form -->
+            <div class="form-section">
+                <h2 id="formTitle">Add New Student</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentId">Student ID *</label>
+                            <input type="text" id="studentId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth</label>
+                            <input type="date" id="dateOfBirth">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Course/Major *</label>
+                            <input type="text" id="course" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Academic Year</label>
+                            <select id="year">
+                                <option value="">Select Year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gpa">GPA</label>
+                            <input type="number" id="gpa" step="0.01" min="0" max="4.0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-section">
+                <input type="text" id="searchBox" class="search-box" placeholder="🔍 Search by name, student ID, course, or email...">
+            </div>
+
+            <!-- Student Records Table -->
+            <div class="table-section">
+                <h2 style="color: #8B1538; margin-bottom: 15px;">Student Records</h2>
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>GPA</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="7" class="no-records">No student records found. Add your first student above!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class StudentManagementSystem {
+            constructor() {
+                this.students = this.loadFromStorage();
+                this.editingIndex = null;
+                this.initializeEventListeners();
+                this.renderTable();
+                this.updateStatistics();
+            }
+
+            initializeEventListeners() {
+                document.getElementById('studentForm').addEventListener('submit', (e) => this.handleSubmit(e));
+                document.getElementById('resetBtn').addEventListener('click', () => this.resetForm());
+                document.getElementById('searchBox').addEventListener('input', (e) => this.handleSearch(e.target.value));
+            }
+
+            handleSubmit(e) {
+                e.preventDefault();
+
+                const student = {
+                    studentId: document.getElementById('studentId').value.trim(),
+                    firstName: document.getElementById('firstName').value.trim(),
+                    lastName: document.getElementById('lastName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    dateOfBirth: document.getElementById('dateOfBirth').value,
+                    gender: document.getElementById('gender').value,
+                    course: document.getElementById('course').value.trim(),
+                    year: document.getElementById('year').value,
+                    gpa: document.getElementById('gpa').value,
+                    address: document.getElementById('address').value.trim()
+                };
+
+                if (this.editingIndex !== null) {
+                    this.students[this.editingIndex] = student;
+                    this.editingIndex = null;
+                    document.getElementById('formTitle').textContent = 'Add New Student';
+                    document.getElementById('submitBtn').textContent = 'Add Student';
+                } else {
+                    // Check for duplicate student ID
+                    if (this.students.some(s => s.studentId === student.studentId)) {
+                        alert('A student with this ID already exists!');
+                        return;
+                    }
+                    this.students.push(student);
+                }
+
+                this.saveToStorage();
+                this.renderTable();
+                this.updateStatistics();
+                this.resetForm();
+                
+                alert(this.editingIndex !== null ? 'Student updated successfully!' : 'Student added successfully!');
+            }
+
+            editStudent(index) {
+                const student = this.students[index];
+                this.editingIndex = index;
+
+                document.getElementById('studentId').value = student.studentId;
+                document.getElementById('firstName').value = student.firstName;
+                document.getElementById('lastName').value = student.lastName;
+                document.getElementById('email').value = student.email;
+                document.getElementById('phone').value = student.phone;
+                document.getElementById('dateOfBirth').value = student.dateOfBirth;
+                document.getElementById('gender').value = student.gender;
+                document.getElementById('course').value = student.course;
+                document.getElementById('year').value = student.year;
+                document.getElementById('gpa').value = student.gpa;
+                document.getElementById('address').value = student.address;
+
+                document.getElementById('formTitle').textContent = 'Edit Student';
+                document.getElementById('submitBtn').textContent = 'Update Student';
+                
+                // Scroll to form
+                document.getElementById('studentForm').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            deleteStudent(index) {
+                if (confirm('Are you sure you want to delete this student record?')) {
+                    this.students.splice(index, 1);
+                    this.saveToStorage();
+                    this.renderTable();
+                    this.updateStatistics();
+                }
+            }
+
+            resetForm() {
+                document.getElementById('studentForm').reset();
+                this.editingIndex = null;
+                document.getElementById('formTitle').textContent = 'Add New Student';
+                document.getElementById('submitBtn').textContent = 'Add Student';
+            }
+
+            handleSearch(query) {
+                const filtered = this.students.filter(student => {
+                    const searchStr = query.toLowerCase();
+                    return (
+                        student.studentId.toLowerCase().includes(searchStr) ||
+                        student.firstName.toLowerCase().includes(searchStr) ||
+                        student.lastName.toLowerCase().includes(searchStr) ||
+                        student.email.toLowerCase().includes(searchStr) ||
+                        student.course.toLowerCase().includes(searchStr)
+                    );
+                });
+                this.renderTable(filtered);
+            }
+
+            getGradeBadge(gpa) {
+                if (!gpa) return '';
+                const grade = parseFloat(gpa);
+                let gradeClass = '';
+                let letter = '';
+
+                if (grade >= 3.7) { gradeClass = 'grade-A'; letter = 'A'; }
+                else if (grade >= 3.0) { gradeClass = 'grade-B'; letter = 'B'; }
+                else if (grade >= 2.0) { gradeClass = 'grade-C'; letter = 'C'; }
+                else if (grade >= 1.0) { gradeClass = 'grade-D'; letter = 'D'; }
+                else { gradeClass = 'grade-F'; letter = 'F'; }
+
+                return `<span class="grade-badge ${gradeClass}">${letter}</span>`;
+            }
+
+            renderTable(data = this.students) {
+                const tbody = document.getElementById('tableBody');
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="no-records">No student records found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map((student, index) => `
+                    <tr>
+                        <td><strong>${student.studentId}</strong></td>
+                        <td>${student.firstName} ${student.lastName}</td>
+                        <td>${student.email}</td>
+                        <td>${student.course}</td>
+                        <td>${student.year || 'N/A'}</td>
+                        <td>${student.gpa ? student.gpa + ' ' : 'N/A'} ${this.getGradeBadge(student.gpa)}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-edit" onclick="sms.editStudent(${this.students.indexOf(student)})">Edit</button>
+                                <button class="btn-delete" onclick="sms.deleteStudent(${this.students.indexOf(student)})">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            updateStatistics() {
+                document.getElementById('totalStudents').textContent = this.students.length;
+
+                const gpas = this.students.filter(s => s.gpa).map(s => parseFloat(s.gpa));
+                const avgGPA = gpas.length > 0 ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : '0.0';
+                document.getElementById('avgGPA').textContent = avgGPA;
+
+                const uniqueCourses = new Set(this.students.map(s => s.course));
+                document.getElementById('totalCourses').textContent = uniqueCourses.size;
+            }
+
+            saveToStorage() {
+                localStorage.setItem('studentRecords', JSON.stringify(this.students));
+            }
+
+            loadFromStorage() {
+                const data = localStorage.getItem('studentRecords');
+                return data ? JSON.parse(data) : [];
+            }
+        }
+
+        // Initialize the system
+        const sms = new StudentManagementSystem();
+    </script>
+</body>
+</html>
